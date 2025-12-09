@@ -59,18 +59,15 @@ android {
     productFlavors {
 
         dev {
-            buildConfigField("String", "BASE_URL", apikeyProperties['BASE_URL_DEV'])
-            buildConfigField("String", "ACCESS_TOKEN", apikeyProperties['ACCESS_TOKEN_DEV'])
+            buildConfigField("String", "BASE_URL_JSON_PLACEHOLDER_DEV", apikeyProperties['BASE_URL_JSON_PLACEHOLDER_DEV'])
         }
 
         staging {
-            buildConfigField("String", "BASE_URL", apikeyProperties['BASE_URL_STAGING'])
-            buildConfigField("String", "ACCESS_TOKEN", apikeyProperties['ACCESS_TOKEN_STAGING'])
+            buildConfigField("String", "BASE_URL_JSON_PLACEHOLDER_STAGING", apikeyProperties['BASE_URL_JSON_PLACEHOLDER_STAGING'])
         }
 
         live {
-            buildConfigField("String", "BASE_URL", apikeyProperties['BASE_URL_LIVE'])
-            buildConfigField("String", "ACCESS_TOKEN", apikeyProperties['ACCESS_TOKEN_LIVE'])
+            buildConfigField("String", "BASE_URL_JSON_PLACEHOLDER_LIVE", apikeyProperties['BASE_URL_JSON_PLACEHOLDER_LIVE'])
         }
 
     }

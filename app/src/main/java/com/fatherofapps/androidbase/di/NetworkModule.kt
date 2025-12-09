@@ -25,33 +25,38 @@ class NetworkModule {
 //        return retrofit.create(CustomerAPI::class.java)
 //    }
 
+    @Provides
+    fun provideJsonPlaceHolderAPI(@Named("JsonPlaceHolderSite") retrofit: Retrofit): JsonPlaceHolderAPI {
+        return retrofit.create(JsonPlaceHolderAPI::class.java)
+    }
+
 
     @Provides
     @Singleton
-    @Named("MainSite")
+    @Named("JsonPlaceHolderSite")
     fun provideRetrofit(
         okHttpClient: OkHttpClient,
         moshiConverterFactory: MoshiConverterFactory
     ): Retrofit {
 
         return Retrofit.Builder().addConverterFactory(moshiConverterFactory)
-            .baseUrl(BuildConfig.BASE_URL)
+            .baseUrl(BuildConfig.BASE_URL_JSON_PLACEHOLDER_DEV)
             .client(okHttpClient)
             .build()
     }
 
-    @Provides
-    @Singleton
-    @Named("FatherOfApps")
-    fun provideRetrofitNewYorkTime(
-        okHttpClient: OkHttpClient,
-        moshiConverterFactory: MoshiConverterFactory
-    ): Retrofit {
-        return Retrofit.Builder().addConverterFactory(moshiConverterFactory)
-            .baseUrl(BuildConfig.BASE_URL)
-            .client(okHttpClient)
-            .build()
-    }
+//    @Provides
+//    @Singleton
+//    @Named("FatherOfApps")
+//    fun provideRetrofitNewYorkTime(
+//        okHttpClient: OkHttpClient,
+//        moshiConverterFactory: MoshiConverterFactory
+//    ): Retrofit {
+//        return Retrofit.Builder().addConverterFactory(moshiConverterFactory)
+//            .baseUrl(BuildConfig.BASE_URL)
+//            .client(okHttpClient)
+//            .build()
+//    }
 
     @Provides
     @Singleton
